@@ -27,20 +27,32 @@ function listeningHandler(err: (Error | undefined)): void
 }
 
 //********************************************************************************************
+function addRoutes(app: Express)
+{
+    app.post( "/api/greet", 
+              limitRequests, 
+              (req: RequestWithTime, res: Response) => 
+              {
+                  res.json({message: "Hello", "requestedAt": req.requestTime});
+              }
+            )
+
+}
+
+//********************************************************************************************
+function addMiddlewares(app: Express)
+{
+    app.use(requestTime);
+}
+
+//********************************************************************************************
 function startServer(): Server
 {
     const app: Express = express();
 
-    app.use(requestTime);
-    app.use(limitRequests);
+    addMiddlewares(app);
+    addRoutes(app);
 
-    app.all("", 
-            (req: RequestWithTime, res: Response) => 
-            {
-                res.end(`Got this request @ ${req.requestTime}`);
-            }
-           );
-    
     const server: Server = app.listen(PORT, listeningHandler);
 
     return server;
