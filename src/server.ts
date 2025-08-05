@@ -7,6 +7,7 @@ import chalk from "../node_modules/chalk/source/index";
 import getConfProp from "./helpers/getConfProp";
 import requestTime from "./middleware/requestTime";
 import { RequestWithTime } from "./types";
+import limitRequests from "./middleware/limitRequests";
 
 const PORT: number = Number(getConfProp("PORT")) || 3033;
 const HOSTNAME: string = String(getConfProp("HOSTNAME")) || "127.0.0.1";
@@ -31,7 +32,8 @@ function startServer(): Server
     const app: Express = express();
 
     app.use(requestTime);
-    
+    app.use(limitRequests);
+
     app.all("", 
             (req: RequestWithTime, res: Response) => 
             {
