@@ -1,11 +1,15 @@
 
-import express, { Express, Request, Response } from "express";
+import express, { Express, Response } from "express";
 import { Server } from "node:http";
 
 import chalk from "../node_modules/chalk/source/index";
 
 import getConfProp from "./helpers/getConfProp";
 import requestTime from "./middleware/requestTime";
+import { RequestWithTime } from "./types";
+
+const PORT: number = Number(getConfProp("PORT")) || 3033;
+const HOSTNAME: string = String(getConfProp("HOSTNAME")) || "127.0.0.1";
 
 //********************************************************************************************
 function listeningHandler(err: (Error | undefined)): void
@@ -22,18 +26,23 @@ function listeningHandler(err: (Error | undefined)): void
 }
 
 //********************************************************************************************
-const app: Express = express();
+function startServer(): Server
+{
+    const app: Express = express();
 
-const PORT: number = Number(getConfProp("PORT")) || 3033;
-const HOSTNAME: string = String(getConfProp("HOSTNAME")) || "127.0.0.1";
+    app.use(requestTime);
+    
+    app.all("", 
+            (req: RequestWithTime, res: Response) => 
+            {
+                res.end(`Got this request @ ${req.requestTime}`);
+            }
+           );
+    
+    const server: Server = app.listen(PORT, listeningHandler);
 
-app.use(requestTime);
-app.all("", 
-        (req: Request & {reqAt?: string}, res: Response) => 
-        {
-            console.log( req.reqAt );
-            res.end(`Got this request @ ${req.reqAt}`);
-        }
-       );
+    return server;
+}
 
-const server: Server = app.listen(PORT, listeningHandler);
+//********************************************************************************************
+export default startServer
