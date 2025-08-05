@@ -1,0 +1,21 @@
+{
+  "name": "Homework #07",
+  "version": "0.0.1",
+  "type": "module",
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "config": "^3.3.12",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1"
+  },
+  "devDependencies": {
+    "@types/config": "^3.3.5",
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.13.1",
+    "ts-node": "^10.9.2"
+  },
+  "scripts": {
+    "dev": "ts-node --esm --experimental-specifier-resolution=node ./src/index.ts",
+    "start": "npm run dev"
+  }
+}

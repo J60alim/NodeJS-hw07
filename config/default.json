@@ -1,0 +1,7 @@
+{
+    "randomNumbersStream": {
+                             "amountOfNumbers": 7,
+                             "rangeLowerBound": 1,
+                             "rangeUpperBound": 49
+                           }
+}
