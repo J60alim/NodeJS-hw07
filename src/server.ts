@@ -36,7 +36,13 @@ function addRoutes(app: Express)
                   res.json({message: "Hello", "requestedAt": req.requestTime});
               }
             )
-
+    
+    app.get( "/api/status",
+             (req: RequestWithTime, res: Response) => 
+             {
+                  res.json({status: "Up and Running", "requestedAt": req.requestTime});
+             }
+     )
 }
 
 //********************************************************************************************
